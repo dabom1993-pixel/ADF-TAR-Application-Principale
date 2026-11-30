@@ -11,6 +11,11 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Applications intégrées à ADF TAR : sans icône, elles déclarent cette action à la
+             place (voir MainActivity.ACTION_OUVRIR). -->
+        <intent>
+            <action android:name="fr.adftar.action.OUVRIR" />
+        </intent>
     </queries>
 
     <application

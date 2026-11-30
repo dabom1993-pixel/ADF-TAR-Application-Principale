@@ -40,6 +40,31 @@ version finale :
 }
 ```
 
+## Applications intégrées (sans icône sur la tablette)
+
+PV Jointage, PI Robinetterie et leurs versions bêta n'ont plus d'icône sur la
+tablette : elles s'ouvrent **uniquement depuis leur tuile dans ADF TAR**. Chacune
+reste un APK séparé, avec son propre dépôt, sa propre branche BETA, son workflow
+et ses données : on les modifie et on les publie toujours indépendamment.
+
+Pour intégrer une application, remplacer dans son `AndroidManifest.xml` le filtre
+`MAIN`/`LAUNCHER` de l'écran principal par :
+
+```xml
+<intent-filter>
+    <action android:name="fr.adftar.action.OUVRIR" />
+    <category android:name="android.intent.category.DEFAULT" />
+</intent-filter>
+```
+
+ADF TAR ouvre une application par cette action, sinon par son icône classique
+(applications non intégrées, comme Chrome).
+
+**Ordre de déploiement** : mettre à jour ADF TAR sur la tablette **avant** les
+applications intégrées. Une ancienne version d'ADF TAR ne sait pas ouvrir une
+application sans icône (sa tuile resterait grisée) ; il suffit alors de toucher le
+logo d'ADF TAR pour le mettre à jour.
+
 ## Versions bêta
 
 Un appui de 5 secondes sur « Version … » (en haut à droite) demande le mot de passe

@@ -360,11 +360,21 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun estInstallee(app: AppCible): Boolean =
-        packageManager.getLaunchIntentForPackage(app.packageName) != null
+    /**
+     * Intent d'ouverture de [app] : d'abord l'action ADF TAR (applications intégrées, sans
+     * icône sur la tablette), sinon l'icône classique (autres applications, ou application
+     * intégrée pas encore mise à jour). null si l'application est absente.
+     */
+    private fun intentOuverture(app: AppCible): Intent? {
+        val integree = Intent(ACTION_OUVRIR).setPackage(app.packageName)
+        if (integree.resolveActivity(packageManager) != null) return integree
+        return packageManager.getLaunchIntentForPackage(app.packageName)
+    }
+
+    private fun estInstallee(app: AppCible): Boolean = intentOuverture(app) != null
 
     private fun ouvrir(app: AppCible) {
-        val intent = packageManager.getLaunchIntentForPackage(app.packageName)
+        val intent = intentOuverture(app)
         if (intent != null) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(intent)
@@ -429,6 +439,12 @@ class MainActivity : Activity() {
         const val DUREE_APPUI_BETA_MS = 5_000L
         const val CASES_PAR_LIGNE = 5
         const val DEMANDE_INSTALLATION = 1
+
+        /**
+         * Action déclarée par les applications intégrées (PV Jointage, PI Robinetterie et leurs
+         * bêtas) à la place de l'icône : elles ne s'ouvrent que depuis leur tuile ici.
+         */
+        const val ACTION_OUVRIR = "fr.adftar.action.OUVRIR"
 
         /** Empreinte SHA-256 du mot de passe : le mot de passe lui-même n'est pas dans le code. */
         const val EMPREINTE_MOT_DE_PASSE_BETA =
